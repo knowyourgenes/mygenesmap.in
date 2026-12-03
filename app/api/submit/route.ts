@@ -55,7 +55,16 @@ export async function POST(req: Request) {
     });
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error("[api/submit]", err);
+    // Log enough to actually diagnose this. The previous version collapsed
+    // every failure into "internal", which is why a rejected write token went
+    // unnoticed while every submitted question was being lost.
+    const detail =
+      err instanceof Error ? `${err.name}: ${err.message}` : String(err);
+    console.error("[api/submit] Sanity write failed:", detail, {
+      projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
+      dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
+      hasWriteToken: Boolean(process.env.SANITY_API_WRITE_TOKEN),
+    });
     return NextResponse.json({ error: "internal" }, { status: 500 });
   }
 }
