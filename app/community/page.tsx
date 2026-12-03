@@ -4,7 +4,7 @@ import AppShell from "../../components/AppShell";
 import { Check } from "../../components/Icons";
 import { getShell, getTrending } from "../../sanity/fetch";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { content } = await getShell();
